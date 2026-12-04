@@ -1,6 +1,6 @@
 # Mage – Frost
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-03 01:56 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-04 04:05 UTC
 
 Source: `apl/default/mage/frost.simc`
 
