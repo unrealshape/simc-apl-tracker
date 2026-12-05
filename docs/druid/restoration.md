@@ -1,6 +1,6 @@
 # Druid – Restoration
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-04 04:05 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-05 11:43 UTC
 
 Source: `apl/default/druid/restoration.simc`
 
