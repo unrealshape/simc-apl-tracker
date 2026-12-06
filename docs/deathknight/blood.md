@@ -1,6 +1,6 @@
 # Death Knight – Blood
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-05 11:43 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-06 11:40 UTC
 
 Source: `apl/default/deathknight/blood.simc`
 
