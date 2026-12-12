@@ -1,6 +1,6 @@
 # Druid – Guardian
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-11 19:16 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-12 17:56 UTC
 
 Source: `apl/default/druid/guardian.simc`
 
@@ -8,9 +8,9 @@ Source: `apl/default/druid/guardian.simc`
 
 ## Overview
 
-- **Action Lists:** 7
-- **Total Actions:** 63
-- **Lists:** `precombat`, `default`, `bear`, `cooldowns`, `feline_potential`, `heart_of_the_wild`, `items`
+- **Action Lists:** 8
+- **Total Actions:** 68
+- **Lists:** `precombat`, `default`, `bear`, `cooldowns`, `feline_potential`, `heart_of_the_wild`, `items`, `racial`
 
 ## Action List: `precombat`
 
@@ -29,8 +29,9 @@ Source: `apl/default/druid/guardian.simc`
 | 1 | `retarget` | target_if=max:target.health,line_cd=5,if=fight_style.dungeonroute |
 | 2 | `auto_attack` | — |
 | 3 | `call_action_list` | name=cooldowns |
-| 4 | `call_action_list` | name=items |
-| 5 | `call_action_list` | name=bear |
+| 4 | `call_action_list` | name=racial |
+| 5 | `call_action_list` | name=items |
+| 6 | `call_action_list` | name=bear |
 
 ## Action List: `bear`
 
@@ -40,45 +41,44 @@ Source: `apl/default/druid/guardian.simc`
 | 2 | `mangle` | if=buff.cat_form.up |
 | 3 | `ironfur` | use_off_gcd=1,if=buff.gory_fur_ironfur.up |
 | 4 | `ironfur` | use_off_gcd=1,if=rage>=40&!talent.killing_blow.enabled&!buff.answered_calling.up&!buff.dream_conduit.up |
-| 5 | `ironfur` | use_off_gcd=1,if=rage>=80&!talent.killing_blow.enabled&buff.answered_calling.up |
-| 6 | `ironfur` | use_off_gcd=1,if=(!buff.ironfur.up\|buff.bs_inc.up)&!buff.answered_calling.up&talent.killing_blow.enabled&!buff.ravage.up&!buff.dream_conduit.up |
-| 7 | `ironfur` | use_off_gcd=1,if=(!buff.ironfur.up\|buff.bs_inc.up)&rage>=80&buff.answered_calling.up&talent.killing_blow.enabled&!buff.ravage.up&!buff.dream_conduit.up |
+| 5 | `ironfur` | use_off_gcd=1,if=(!buff.ironfur.up&rage>=40\|rage>=80)&!talent.killing_blow.enabled&buff.answered_calling.up |
+| 6 | `ironfur` | use_off_gcd=1,if=(!buff.ironfur.up&rage>=40\|buff.bs_inc.up&rage>=40)&!buff.answered_calling.up&talent.killing_blow.enabled&!buff.ravage.up&!buff.dream_conduit.up |
+| 7 | `ironfur` | use_off_gcd=1,if=(!buff.ironfur.up&rage>=40\|buff.bs_inc.up&rage>=100)&buff.answered_calling.up&talent.killing_blow.enabled&!buff.ravage.up |
 | 8 | `thrash` | target_if=refreshable\|(dot.thrash.stack<5&talent.flashing_claws.rank=2\|dot.thrash.stack<4&talent.flashing_claws.rank=1\|dot.thrash.stack<3&!talent.flashing_claws.enabled) |
-| 9 | `mangle` | if=buff.answered_calling.up&(active_enemies=1\|(buff.bs_inc.up&active_enemies=3))&talent.fount_of_strength.enabled |
-| 10 | `thrash` | if=talent.lunar_calling.enabled\|set_bonus.midnight_season_2_4pc&(active_enemies>1\|buff.answered_calling.up) |
-| 11 | `maul` | if=buff.dream_conduit.up&!talent.fount_of_strength.enabled&!buff.answered_calling.up |
-| 12 | `maul` | if=rage>=55&talent.killing_blow.enabled&!buff.answered_calling.up |
-| 13 | `maul` | if=rage>=80&talent.killing_blow.enabled&buff.answered_calling.up |
-| 14 | `maul` | if=buff.gory_fur_maul.up&talent.raze.enabled |
-| 15 | `maul` | if=buff.gory_fur_maul.up&!talent.raze.enabled&active_enemies<3 |
-| 16 | `thrash` | if=active_enemies>=3&talent.fount_of_strength.enabled |
-| 17 | `mangle` | if=dot.red_moon.ticking\|(buff.gorestained_claws.up\|buff.answered_calling.up)&talent.fount_of_strength.enabled |
-| 18 | `call_action_list` | name=heart_of_the_wild |
-| 19 | `call_action_list` | name=feline_potential |
-| 20 | `red_moon` | if=cooldown.mangle.up&!dot.red_moon.ticking&(!talent.convoke_the_spirits.enabled\|talent.convoke_the_spirits.enabled&cooldown.convoke_the_spirits.remains>=5) |
-| 21 | `maul` | if=!buff.ravage.up&rage>=90&talent.fount_of_strength.enabled&!talent.raze.enabled |
-| 22 | `mangle` | if=buff.bs_inc.up\|talent.red_moon.enabled&(cooldown.red_moon.remains>3&(((rage<88)&!talent.fount_of_strength.enabled)\|((rage<83)&!talent.fount_of_strength.enabled&talent.soul_of_the_forest.enabled)\|((rage<108)&talent.fount_of_strength.enabled)\|((rage<103)&talent.fount_of_strength.enabled&talent.soul_of_the_forest.enabled))) |
-| 23 | `mangle` | if=!talent.red_moon.enabled&(((rage<88)&!talent.fount_of_strength.enabled)\|((rage<83)&!talent.fount_of_strength.enabled&talent.soul_of_the_forest.enabled)\|((rage<108)&talent.fount_of_strength.enabled)\|((rage<103)&talent.fount_of_strength.enabled&talent.soul_of_the_forest.enabled)) |
-| 24 | `thrash` | — |
-| 25 | `moonfire` | if=talent.lunation.enabled&buff.bear_form.up&!talent.red_moon.enabled&(buff.galactic_guardian.up\|active_enemies<3\|refreshable) |
-| 26 | `swipe_bear` | if=!talent.lunation.enabled\|(talent.lunation.enabled&talent.red_moon.enabled)\|talent.lunation.enabled&active_enemies>3 |
+| 9 | `thrash` | if=buff.sundering_roar.up&(dot.thrash.stack<10&talent.flashing_claws.rank=2\|dot.thrash.stack<9&talent.flashing_claws.rank=1\|dot.thrash.stack<8&!talent.flashing_claws.enabled) |
+| 10 | `mangle` | if=buff.answered_calling.up&(active_enemies=1\|(buff.bs_inc.up&active_enemies=3))&talent.fount_of_strength.enabled |
+| 11 | `thrash` | if=talent.lunar_calling.enabled\|set_bonus.midnight_season_2_4pc&(active_enemies>1\|buff.answered_calling.up) |
+| 12 | `maul` | if=buff.dream_conduit.up&!talent.fount_of_strength.enabled&!buff.answered_calling.up |
+| 13 | `maul` | if=rage>=55&talent.killing_blow.enabled&!buff.answered_calling.up |
+| 14 | `maul` | if=rage>=80&talent.killing_blow.enabled&buff.answered_calling.up |
+| 15 | `maul` | if=buff.gory_fur_maul.up&talent.raze.enabled |
+| 16 | `maul` | if=buff.gory_fur_maul.up&!talent.raze.enabled&active_enemies<3 |
+| 17 | `thrash` | if=active_enemies>=3&talent.fount_of_strength.enabled |
+| 18 | `mangle` | if=dot.red_moon.ticking\|(buff.gorestained_claws.up\|buff.answered_calling.up)&talent.fount_of_strength.enabled |
+| 19 | `call_action_list` | name=heart_of_the_wild |
+| 20 | `call_action_list` | name=feline_potential |
+| 21 | `red_moon` | if=cooldown.mangle.up&!dot.red_moon.ticking&(!talent.convoke_the_spirits.enabled\|talent.convoke_the_spirits.enabled&cooldown.convoke_the_spirits.remains>=5) |
+| 22 | `maul` | if=!buff.ravage.up&rage>=90&talent.fount_of_strength.enabled&!talent.raze.enabled |
+| 23 | `mangle` | if=buff.bs_inc.up\|talent.red_moon.enabled&(cooldown.red_moon.remains>3&(((rage<88)&!talent.fount_of_strength.enabled)\|((rage<83)&!talent.fount_of_strength.enabled&talent.soul_of_the_forest.enabled)\|((rage<108)&talent.fount_of_strength.enabled)\|((rage<103)&talent.fount_of_strength.enabled&talent.soul_of_the_forest.enabled))) |
+| 24 | `mangle` | if=!talent.red_moon.enabled&(((rage<88)&!talent.fount_of_strength.enabled)\|((rage<83)&!talent.fount_of_strength.enabled&talent.soul_of_the_forest.enabled)\|((rage<108)&talent.fount_of_strength.enabled)\|((rage<103)&talent.fount_of_strength.enabled&talent.soul_of_the_forest.enabled)) |
+| 25 | `thrash` | — |
+| 26 | `moonfire` | if=talent.lunation.enabled&buff.bear_form.up&!talent.red_moon.enabled&(buff.galactic_guardian.up\|active_enemies<3\|refreshable) |
+| 27 | `swipe_bear` | if=!talent.lunation.enabled\|(talent.lunation.enabled&talent.red_moon.enabled)\|talent.lunation.enabled&active_enemies>3 |
 
 ## Action List: `cooldowns`
 
 | # | Action | Conditions |
 |---|--------|------------|
-| 1 | `blood_fury` | — |
-| 2 | `berserking` | — |
-| 3 | `fireblood` | — |
-| 4 | `ancestral_call` | — |
-| 5 | `bristling_fur` | if=!target.cooldown.pause_action.remains&cooldown.mangle.remains&cooldown.thrash.remains&(rage<60&talent.killing_blow.enabled\|rage<40&!talent.killing_blow.enabled)&!buff.ravage.up |
-| 6 | `barkskin` | if=buff.bear_form.up |
-| 7 | `lunar_beam` | — |
-| 8 | `heart_of_the_wild` | if=(active_enemies<=5&talent.moonkin_form.enabled&buff.cat_form.up\|!talent.moonkin_form.enabled&buff.cat_form.up)\|buff.moonkin_form.up&active_enemies>=6&talent.moonkin_form.enabled |
-| 9 | `convoke_the_spirits` | if=buff.bear_form.up |
-| 10 | `sundering_roar` | if=(dot.thrash.stack>4&talent.flashing_claws.rank=2\|dot.thrash.stack>3&talent.flashing_claws.rank=1\|dot.thrash.stack>2&!talent.flashing_claws.enabled)&!cooldown.thrash.up |
-| 11 | `berserk` | if=(!cooldown.heart_of_the_wild.up&(talent.heart_of_the_wild.enabled)\|!talent.ravage.enabled\|!talent.heart_of_the_wild.enabled)&(!cooldown.thrash.up\|(buff.cat_form.up&!talent.convoke_the_spirits.enabled))&(!raid_event.adds.up\|raid_event.adds.remains>=15) |
-| 12 | `wild_guardian` | if=!buff.answered_calling.up&buff.lunar_beam.up |
+| 1 | `bristling_fur` | if=!target.cooldown.pause_action.remains&cooldown.mangle.remains&cooldown.thrash.remains&(rage<60&talent.killing_blow.enabled\|rage<40&!talent.killing_blow.enabled)&!buff.ravage.up |
+| 2 | `barkskin` | if=buff.bear_form.up |
+| 3 | `lunar_beam` | — |
+| 4 | `heart_of_the_wild` | if=(active_enemies<=5&talent.moonkin_form.enabled&buff.cat_form.up\|!talent.moonkin_form.enabled&buff.cat_form.up)\|buff.moonkin_form.up&active_enemies>=6&talent.moonkin_form.enabled |
+| 5 | `convoke_the_spirits` | if=buff.bear_form.up |
+| 6 | `sundering_roar` | if=(dot.thrash.stack>4&talent.flashing_claws.rank=2\|dot.thrash.stack>3&talent.flashing_claws.rank=1\|dot.thrash.stack>2&!talent.flashing_claws.enabled)&!cooldown.thrash.up |
+| 7 | `berserk` | if=!cooldown.thrash.up&((fight_style.dungeonroute&raid_event.pull.remains>=15)\|(!fight_style.dungeonroute&(!raid_event.adds.up\|raid_event.adds.remains>=15))) |
+| 8 | `wild_guardian` | if=!buff.answered_calling.up&(buff.lunar_beam.up\|!talent.fount_of_strength.enabled) |
+| 9 | `frenzied_regeneration` | use_off_gcd=1,if=buff.bear_form.up&health.pct<60&!dot.frenzied_regeneration.ticking |
+| 10 | `survival_instincts` | use_off_gcd=1,if=buff.bear_form.up&health.pct<35&!buff.survival_instincts.up |
 
 ## Action List: `feline_potential`
 
@@ -103,12 +103,22 @@ Source: `apl/default/druid/guardian.simc`
 
 | # | Action | Conditions |
 |---|--------|------------|
-| 1 | `potion` | if=buff.lunar_beam.up |
-| 2 | `use_item` | name=voracious_heart_of_ulatek,use_off_gcd=1,if=buff.bs_inc.remains>=20 |
-| 3 | `use_item` | name=vile_vial_of_volatile_venom,use_off_gcd=1,if=buff.bs_inc.remains>=15 |
-| 4 | `use_item` | name=freightrunners_flask,use_off_gcd=1,if=buff.bs_inc.remains>=15 |
-| 5 | `use_items` | slots=trinket1,if=(variable.trinket_sync_slot=1&(buff.bs_inc.up\|(!talent.ursocs_guidance.enabled&!cooldown.bs_inc.up))\|(variable.trinket_sync_slot=2&(!trinket.2.cooldown.ready\|(!buff.bs_inc.up&!cooldown.bs_inc.ready)))\|!variable.trinket_sync_slot) |
-| 6 | `use_items` | slots=trinket2,if=(variable.trinket_sync_slot=2&(buff.bs_inc.up\|(!talent.ursocs_guidance.enabled&!cooldown.bs_inc.up))\|(variable.trinket_sync_slot=1&(!trinket.1.cooldown.ready\|(!buff.bs_inc.up&!cooldown.bs_inc.ready)))\|!variable.trinket_sync_slot) |
+| 1 | `potion` | if=!potion.liquid_luster&buff.bs_inc.remains>=20 |
+| 2 | `potion` | if=potion.liquid_luster&(cooldown.bs_inc.remains<=10\|buff.bs_inc.remains>=20)&(!raid_event.adds.up\|raid_event.adds.remains>=30) |
+| 3 | `use_item` | name=voracious_heart_of_ulatek,use_off_gcd=1,if=buff.bs_inc.remains>=20 |
+| 4 | `use_item` | name=vile_vial_of_volatile_venom,use_off_gcd=1,if=buff.bs_inc.remains>=15 |
+| 5 | `use_item` | name=freightrunners_flask,use_off_gcd=1,if=buff.bs_inc.remains>=15 |
+| 6 | `use_items` | slots=trinket1,if=(variable.trinket_sync_slot=1&(buff.bs_inc.up\|(!talent.ursocs_guidance.enabled&!cooldown.bs_inc.up))\|(variable.trinket_sync_slot=2&(!trinket.2.cooldown.ready\|(!buff.bs_inc.up&!cooldown.bs_inc.ready)))\|!variable.trinket_sync_slot) |
+| 7 | `use_items` | slots=trinket2,if=(variable.trinket_sync_slot=2&(buff.bs_inc.up\|(!talent.ursocs_guidance.enabled&!cooldown.bs_inc.up))\|(variable.trinket_sync_slot=1&(!trinket.1.cooldown.ready\|(!buff.bs_inc.up&!cooldown.bs_inc.ready)))\|!variable.trinket_sync_slot) |
+
+## Action List: `racial`
+
+| # | Action | Conditions |
+|---|--------|------------|
+| 1 | `blood_fury` | — |
+| 2 | `berserking` | — |
+| 3 | `fireblood` | — |
+| 4 | `ancestral_call` | — |
 
 ## Raw APL
 
@@ -135,6 +145,7 @@ actions.precombat+=/variable,name=trinket_sync_slot,value=2,if=trinket.2.has_coo
 actions=retarget,target_if=max:target.health,line_cd=5,if=fight_style.dungeonroute
 actions+=/auto_attack
 actions+=/call_action_list,name=cooldowns
+actions+=/call_action_list,name=racial
 actions+=/call_action_list,name=items
 actions+=/call_action_list,name=bear
 
@@ -142,10 +153,11 @@ actions.bear=bear_form,if=!buff.bear_form.up&!buff.feline_potential.up&!talent.f
 actions.bear+=/mangle,if=buff.cat_form.up
 actions.bear+=/ironfur,use_off_gcd=1,if=buff.gory_fur_ironfur.up
 actions.bear+=/ironfur,use_off_gcd=1,if=rage>=40&!talent.killing_blow.enabled&!buff.answered_calling.up&!buff.dream_conduit.up
-actions.bear+=/ironfur,use_off_gcd=1,if=rage>=80&!talent.killing_blow.enabled&buff.answered_calling.up
-actions.bear+=/ironfur,use_off_gcd=1,if=(!buff.ironfur.up|buff.bs_inc.up)&!buff.answered_calling.up&talent.killing_blow.enabled&!buff.ravage.up&!buff.dream_conduit.up
-actions.bear+=/ironfur,use_off_gcd=1,if=(!buff.ironfur.up|buff.bs_inc.up)&rage>=80&buff.answered_calling.up&talent.killing_blow.enabled&!buff.ravage.up&!buff.dream_conduit.up
+actions.bear+=/ironfur,use_off_gcd=1,if=(!buff.ironfur.up&rage>=40|rage>=80)&!talent.killing_blow.enabled&buff.answered_calling.up
+actions.bear+=/ironfur,use_off_gcd=1,if=(!buff.ironfur.up&rage>=40|buff.bs_inc.up&rage>=40)&!buff.answered_calling.up&talent.killing_blow.enabled&!buff.ravage.up&!buff.dream_conduit.up
+actions.bear+=/ironfur,use_off_gcd=1,if=(!buff.ironfur.up&rage>=40|buff.bs_inc.up&rage>=100)&buff.answered_calling.up&talent.killing_blow.enabled&!buff.ravage.up
 actions.bear+=/thrash,target_if=refreshable|(dot.thrash.stack<5&talent.flashing_claws.rank=2|dot.thrash.stack<4&talent.flashing_claws.rank=1|dot.thrash.stack<3&!talent.flashing_claws.enabled)
+actions.bear+=/thrash,if=buff.sundering_roar.up&(dot.thrash.stack<10&talent.flashing_claws.rank=2|dot.thrash.stack<9&talent.flashing_claws.rank=1|dot.thrash.stack<8&!talent.flashing_claws.enabled)
 actions.bear+=/mangle,if=buff.answered_calling.up&(active_enemies=1|(buff.bs_inc.up&active_enemies=3))&talent.fount_of_strength.enabled
 actions.bear+=/thrash,if=talent.lunar_calling.enabled|set_bonus.midnight_season_2_4pc&(active_enemies>1|buff.answered_calling.up)
 actions.bear+=/maul,if=buff.dream_conduit.up&!talent.fount_of_strength.enabled&!buff.answered_calling.up
@@ -165,18 +177,16 @@ actions.bear+=/thrash
 actions.bear+=/moonfire,if=talent.lunation.enabled&buff.bear_form.up&!talent.red_moon.enabled&(buff.galactic_guardian.up|active_enemies<3|refreshable)
 actions.bear+=/swipe_bear,if=!talent.lunation.enabled|(talent.lunation.enabled&talent.red_moon.enabled)|talent.lunation.enabled&active_enemies>3
 
-actions.cooldowns=blood_fury
-actions.cooldowns+=/berserking
-actions.cooldowns+=/fireblood
-actions.cooldowns+=/ancestral_call
-actions.cooldowns+=/bristling_fur,if=!target.cooldown.pause_action.remains&cooldown.mangle.remains&cooldown.thrash.remains&(rage<60&talent.killing_blow.enabled|rage<40&!talent.killing_blow.enabled)&!buff.ravage.up
+actions.cooldowns=bristling_fur,if=!target.cooldown.pause_action.remains&cooldown.mangle.remains&cooldown.thrash.remains&(rage<60&talent.killing_blow.enabled|rage<40&!talent.killing_blow.enabled)&!buff.ravage.up
 actions.cooldowns+=/barkskin,if=buff.bear_form.up
 actions.cooldowns+=/lunar_beam
 actions.cooldowns+=/heart_of_the_wild,if=(active_enemies<=5&talent.moonkin_form.enabled&buff.cat_form.up|!talent.moonkin_form.enabled&buff.cat_form.up)|buff.moonkin_form.up&active_enemies>=6&talent.moonkin_form.enabled
 actions.cooldowns+=/convoke_the_spirits,if=buff.bear_form.up
 actions.cooldowns+=/sundering_roar,if=(dot.thrash.stack>4&talent.flashing_claws.rank=2|dot.thrash.stack>3&talent.flashing_claws.rank=1|dot.thrash.stack>2&!talent.flashing_claws.enabled)&!cooldown.thrash.up
-actions.cooldowns+=/berserk,if=(!cooldown.heart_of_the_wild.up&(talent.heart_of_the_wild.enabled)|!talent.ravage.enabled|!talent.heart_of_the_wild.enabled)&(!cooldown.thrash.up|(buff.cat_form.up&!talent.convoke_the_spirits.enabled))&(!raid_event.adds.up|raid_event.adds.remains>=15)
-actions.cooldowns+=/wild_guardian,if=!buff.answered_calling.up&buff.lunar_beam.up
+actions.cooldowns+=/berserk,if=!cooldown.thrash.up&((fight_style.dungeonroute&raid_event.pull.remains>=15)|(!fight_style.dungeonroute&(!raid_event.adds.up|raid_event.adds.remains>=15)))
+actions.cooldowns+=/wild_guardian,if=!buff.answered_calling.up&(buff.lunar_beam.up|!talent.fount_of_strength.enabled)
+actions.cooldowns+=/frenzied_regeneration,use_off_gcd=1,if=buff.bear_form.up&health.pct<60&!dot.frenzied_regeneration.ticking
+actions.cooldowns+=/survival_instincts,use_off_gcd=1,if=buff.bear_form.up&health.pct<35&!buff.survival_instincts.up
 
 actions.feline_potential=ferocious_bite,if=(buff.cat_form.up&buff.feline_potential.up&buff.bs_inc.up&!dot.rip.refreshable)
 actions.feline_potential+=/rake,if=!buff.cat_form.up&talent.fluid_form.enabled&buff.feline_potential_counter.stack=6&talent.wildpower_surge.enabled&active_enemies<=2
@@ -189,10 +199,16 @@ actions.heart_of_the_wild=cat_form,if=!buff.cat_form.up&!talent.fluid_form.enabl
 actions.heart_of_the_wild+=/rake,if=!buff.cat_form.up&talent.fluid_form.enabled&cooldown.heart_of_the_wild.up&talent.heart_of_the_wild.enabled&(active_enemies<=5&talent.moonkin_form.enabled|!talent.moonkin_form.enabled)
 actions.heart_of_the_wild+=/moonkin_form,if=!buff.moonkin_form.up&cooldown.heart_of_the_wild.up&active_enemies>=6&talent.moonkin_form.enabled
 
-actions.items=potion,if=buff.lunar_beam.up
+actions.items=potion,if=!potion.liquid_luster&buff.bs_inc.remains>=20
+actions.items+=/potion,if=potion.liquid_luster&(cooldown.bs_inc.remains<=10|buff.bs_inc.remains>=20)&(!raid_event.adds.up|raid_event.adds.remains>=30)
 actions.items+=/use_item,name=voracious_heart_of_ulatek,use_off_gcd=1,if=buff.bs_inc.remains>=20
 actions.items+=/use_item,name=vile_vial_of_volatile_venom,use_off_gcd=1,if=buff.bs_inc.remains>=15
 actions.items+=/use_item,name=freightrunners_flask,use_off_gcd=1,if=buff.bs_inc.remains>=15
 actions.items+=/use_items,slots=trinket1,if=(variable.trinket_sync_slot=1&(buff.bs_inc.up|(!talent.ursocs_guidance.enabled&!cooldown.bs_inc.up))|(variable.trinket_sync_slot=2&(!trinket.2.cooldown.ready|(!buff.bs_inc.up&!cooldown.bs_inc.ready)))|!variable.trinket_sync_slot)
 actions.items+=/use_items,slots=trinket2,if=(variable.trinket_sync_slot=2&(buff.bs_inc.up|(!talent.ursocs_guidance.enabled&!cooldown.bs_inc.up))|(variable.trinket_sync_slot=1&(!trinket.1.cooldown.ready|(!buff.bs_inc.up&!cooldown.bs_inc.ready)))|!variable.trinket_sync_slot)
+
+actions.racial=blood_fury
+actions.racial+=/berserking
+actions.racial+=/fireblood
+actions.racial+=/ancestral_call
 ```
