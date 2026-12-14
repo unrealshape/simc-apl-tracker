@@ -1,6 +1,6 @@
 # Hunter – Beast Mastery
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-13 17:20 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-14 18:55 UTC
 
 Source: `apl/default/hunter/beast_mastery.simc`
 
