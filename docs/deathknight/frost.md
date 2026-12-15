@@ -1,6 +1,6 @@
 # Death Knight – Frost
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-14 18:55 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-15 22:53 UTC
 
 Source: `apl/default/deathknight/frost.simc`
 
