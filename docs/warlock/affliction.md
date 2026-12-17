@@ -1,6 +1,6 @@
 # Warlock – Affliction
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-16 14:08 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-17 09:32 UTC
 
 Source: `apl/default/warlock/affliction.simc`
 
@@ -75,7 +75,7 @@ Source: `apl/default/warlock/affliction.simc`
 | 1 | `haunt` | — |
 | 2 | `agony` | if=refreshable |
 | 3 | `wither` | if=refreshable |
-| 4 | `dark_harvest` | if=execute_time<(dot.agony.remains<?dot.corruption.remains) |
+| 4 | `dark_harvest` | if=execute_time<(dot.agony.remains<?dot.wither.remains) |
 | 5 | `malevolence` | — |
 | 6 | `summon_darkglare` | if=cooldown.summon_darkglare.duration<fight_remains\|fight_remains<(20+5*talent.eye_contract+action.malefic_grasp.execute_time) |
 | 7 | `malefic_grasp` | if=buff.nightfall.react>1\|pet.darkglare.remains<gcd |
@@ -242,7 +242,7 @@ actions.HC_cleave+=/unstable_affliction
 actions.HC_st=haunt
 actions.HC_st+=/agony,if=refreshable
 actions.HC_st+=/wither,if=refreshable
-actions.HC_st+=/dark_harvest,if=execute_time<(dot.agony.remains<?dot.corruption.remains)
+actions.HC_st+=/dark_harvest,if=execute_time<(dot.agony.remains<?dot.wither.remains)
 actions.HC_st+=/malevolence
 actions.HC_st+=/summon_darkglare,if=cooldown.summon_darkglare.duration<fight_remains|fight_remains<(20+5*talent.eye_contract+action.malefic_grasp.execute_time)
 actions.HC_st+=/malefic_grasp,if=buff.nightfall.react>1|pet.darkglare.remains<gcd

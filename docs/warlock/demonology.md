@@ -1,6 +1,6 @@
 # Warlock – Demonology
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-16 14:08 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-17 09:32 UTC
 
 Source: `apl/default/warlock/demonology.simc`
 
@@ -54,7 +54,7 @@ Source: `apl/default/warlock/demonology.simc`
 | 6 | `call_dreadstalkers` | if=talent.reign_of_tyranny&(cooldown.summon_demonic_tyrant.remains>=20+gcd.max\|cooldown.summon_demonic_tyrant.remains<=12-gcd.max) |
 | 7 | `call_dreadstalkers` | if=!talent.reign_of_tyranny |
 | 8 | `summon_demonic_tyrant` | if=soul_shard=5 |
-| 9 | `implosion` | if=buff.wild_imps.stack>=6&(active_enemies>2\|talent.to_hell_and_back.enabled) |
+| 9 | `implosion` | if=available_imps>=6&(active_enemies>2\|talent.to_hell_and_back.enabled) |
 | 10 | `ruination` | — |
 | 11 | `hand_of_guldan` | if=soul_shard>=3&cooldown.summon_demonic_tyrant.remains>5\|soul_shard=5 |
 | 12 | `infernal_bolt` | if=soul_shard<3 |
@@ -95,7 +95,7 @@ Source: `apl/default/warlock/demonology.simc`
 | 5 | `summon_doomguard` | — |
 | 6 | `call_dreadstalkers` | — |
 | 7 | `summon_demonic_tyrant` | — |
-| 8 | `implosion` | if=buff.wild_imps.stack>=6&(active_enemies>2\|talent.to_hell_and_back.enabled) |
+| 8 | `implosion` | if=available_imps>=6&(active_enemies>2\|talent.to_hell_and_back.enabled) |
 | 9 | `hand_of_guldan` | — |
 | 10 | `infernal_bolt` | if=soul_shard<3 |
 | 11 | `demonbolt` | target_if=(!debuff.doom.up),if=soul_shard<4&buff.demonic_core.stack>=1&talent.doom |
@@ -144,7 +144,7 @@ actions.diabolist+=/summon_doomguard
 actions.diabolist+=/call_dreadstalkers,if=talent.reign_of_tyranny&(cooldown.summon_demonic_tyrant.remains>=20+gcd.max|cooldown.summon_demonic_tyrant.remains<=12-gcd.max)
 actions.diabolist+=/call_dreadstalkers,if=!talent.reign_of_tyranny
 actions.diabolist+=/summon_demonic_tyrant,if=soul_shard=5
-actions.diabolist+=/implosion,if=buff.wild_imps.stack>=6&(active_enemies>2|talent.to_hell_and_back.enabled)
+actions.diabolist+=/implosion,if=available_imps>=6&(active_enemies>2|talent.to_hell_and_back.enabled)
 actions.diabolist+=/ruination
 actions.diabolist+=/hand_of_guldan,if=soul_shard>=3&cooldown.summon_demonic_tyrant.remains>5|soul_shard=5
 actions.diabolist+=/infernal_bolt,if=soul_shard<3
@@ -173,7 +173,7 @@ actions.soulharvest+=/grimoire_fel_ravager
 actions.soulharvest+=/summon_doomguard
 actions.soulharvest+=/call_dreadstalkers
 actions.soulharvest+=/summon_demonic_tyrant
-actions.soulharvest+=/implosion,if=buff.wild_imps.stack>=6&(active_enemies>2|talent.to_hell_and_back.enabled)
+actions.soulharvest+=/implosion,if=available_imps>=6&(active_enemies>2|talent.to_hell_and_back.enabled)
 actions.soulharvest+=/hand_of_guldan
 actions.soulharvest+=/infernal_bolt,if=soul_shard<3
 actions.soulharvest+=/demonbolt,target_if=(!debuff.doom.up),if=soul_shard<4&buff.demonic_core.stack>=1&talent.doom
