@@ -1,6 +1,6 @@
 # Paladin – Protection
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-18 09:22 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-19 09:00 UTC
 
 Source: `apl/default/paladin/protection.simc`
 
