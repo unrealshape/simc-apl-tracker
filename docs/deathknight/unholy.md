@@ -1,6 +1,6 @@
 # Death Knight – Unholy
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-19 09:00 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-20 09:12 UTC
 
 Source: `apl/default/deathknight/unholy.simc`
 
