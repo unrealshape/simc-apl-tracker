@@ -1,6 +1,6 @@
 # Warrior – Protection
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-20 09:12 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-21 10:20 UTC
 
 Source: `apl/default/warrior/protection.simc`
 
