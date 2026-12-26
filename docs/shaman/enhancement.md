@@ -1,6 +1,6 @@
 # Shaman – Enhancement
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-25 10:08 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-26 09:39 UTC
 
 Source: `apl/default/shaman/enhancement.simc`
 
