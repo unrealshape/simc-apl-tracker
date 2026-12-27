@@ -1,6 +1,6 @@
 # Shaman – Elemental
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-26 09:39 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-27 10:00 UTC
 
 Source: `apl/default/shaman/elemental.simc`
 
