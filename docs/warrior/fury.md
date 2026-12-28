@@ -1,6 +1,6 @@
 # Warrior – Fury
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-27 10:00 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-28 11:06 UTC
 
 Source: `apl/default/warrior/fury.simc`
 
