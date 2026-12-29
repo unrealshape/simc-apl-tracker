@@ -1,6 +1,6 @@
 # Druid – Guardian
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-28 11:06 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-29 10:42 UTC
 
 Source: `apl/default/druid/guardian.simc`
 
