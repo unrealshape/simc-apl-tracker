@@ -1,6 +1,6 @@
 # Monk – Windwalker
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-29 10:42 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-30 10:30 UTC
 
 Source: `apl/default/monk/windwalker.simc`
 
