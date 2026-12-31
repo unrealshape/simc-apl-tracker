@@ -1,6 +1,6 @@
 # Rogue – Outlaw
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-30 10:30 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-31 10:29 UTC
 
 Source: `apl/default/rogue/outlaw.simc`
 

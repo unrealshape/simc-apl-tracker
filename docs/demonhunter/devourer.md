@@ -1,6 +1,6 @@
 # Demon Hunter – Devourer
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-30 10:30 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2026-12-31 10:29 UTC
 
 Source: `apl/default/demonhunter/devourer.simc`
 
@@ -9,7 +9,7 @@ Source: `apl/default/demonhunter/devourer.simc`
 ## Overview
 
 - **Action Lists:** 12
-- **Total Actions:** 102
+- **Total Actions:** 103
 - **Lists:** `precombat`, `default`, `annihilator`, `annihilator_meta`, `annihilator_out`, `cooldowns`, `reaps`, `variables`, `voidscarred`, `voidscarred_hunt_entry`, `voidscarred_meta`, `voidscarred_out`
 
 ## Action List: `precombat`
@@ -133,7 +133,7 @@ Source: `apl/default/demonhunter/devourer.simc`
 | 2 | `void_ray` | if=variable.no_ray_this_window&(!talent.eradicate\|active_enemies=1) |
 | 3 | `eradicate` | if=cooldown.void_ray.remains<gcd.max&!buff.soulburst.up |
 | 4 | `void_ray` | if=talent.eradicate&!buff.eradicate.up&active_enemies>1 |
-| 5 | `reapers_toll` | if=active_enemies>1&buff.hungering_slash.remains<gcd.max*2 |
+| 5 | `reapers_toll` | if=active_enemies>1&buff.reapers_toll.remains<gcd.max*2 |
 | 6 | `predators_wake` | if=buff.collapsing_star.up |
 | 7 | `reapers_toll` | if=talent.voidrush&buff.collapsing_star.up&cooldown.voidblade.remains<gcd.max |
 | 8 | `pierce_the_veil` | if=talent.voidrush&buff.collapsing_star.up |
@@ -145,7 +145,7 @@ Source: `apl/default/demonhunter/devourer.simc`
 | 14 | `soul_immolation` | if=active_enemies=1&!active_dot.soul_immolation&fury>=void_metamorphosis_base_drain_ps*2&buff.impending_apocalypse.stack>=2 |
 | 15 | `reapers_toll` | if=soul_fragments<=8\|active_enemies=1&buff.impending_apocalypse.stack>=3 |
 | 16 | `pierce_the_veil` | if=active_enemies<4 |
-| 17 | `predators_wake` | if=!buff.hungering_slash.up |
+| 17 | `predators_wake` | if=!buff.reapers_toll.up |
 | 18 | `eradicate` | if=active_enemies>3&buff.collapsing_star_stacking.stack+action.reap.souls_consumed>=30 |
 | 19 | `pierce_the_veil` | — |
 | 20 | `call_action_list` | name=reaps,if=action.reap.souls_consumed>=4+4*(active_enemies>1&buff.eradicate.up)&!buff.soulburst.up&(active_enemies>1\|buff.impending_apocalypse.stack<3\|buff.collapsing_star_stacking.stack+action.reap.souls_consumed>=30\|cooldown.void_ray.remains<action.void_ray.execute_time) |
@@ -166,13 +166,14 @@ Source: `apl/default/demonhunter/devourer.simc`
 | 7 | `metamorphosis` | if=buff.eradicate.up\|!talent.eradicate\|active_enemies=1\|fight_remains<15 |
 | 8 | `void_ray` | if=talent.eradicate&active_enemies>1&!buff.eradicate.up |
 | 9 | `call_action_list` | name=reaps,if=fury<100&fury+4*action.reap.souls_consumed+10*talent.scythes_embrace>=100&action.reap.souls_consumed>=1&!buff.soulburst.up |
-| 10 | `hungering_slash` | — |
-| 11 | `soul_immolation` | if=active_enemies>1&active_dot.soul_immolation=0 |
-| 12 | `call_action_list` | name=reaps,if=action.reap.souls_consumed>=4+4*(active_enemies>1&buff.eradicate.up)&!buff.soulburst.up |
-| 13 | `void_ray` | — |
-| 14 | `soul_immolation` | if=active_enemies=1&active_dot.soul_immolation=0 |
-| 15 | `the_hunt` | if=talent.eradicate&active_enemies>3&cooldown.voidblade.remains |
-| 16 | `consume` | — |
+| 10 | `reapers_toll` | — |
+| 11 | `hungering_slash` | — |
+| 12 | `soul_immolation` | if=active_enemies>1&active_dot.soul_immolation=0 |
+| 13 | `call_action_list` | name=reaps,if=action.reap.souls_consumed>=4+4*(active_enemies>1&buff.eradicate.up)&!buff.soulburst.up |
+| 14 | `void_ray` | — |
+| 15 | `soul_immolation` | if=active_enemies=1&active_dot.soul_immolation=0 |
+| 16 | `the_hunt` | if=talent.eradicate&active_enemies>3&cooldown.voidblade.remains |
+| 17 | `consume` | — |
 
 ## Raw APL
 
@@ -262,7 +263,7 @@ actions.voidscarred_meta=vengeful_retreat,use_off_gcd=1,if=buff.voidstep.up
 actions.voidscarred_meta+=/void_ray,if=variable.no_ray_this_window&(!talent.eradicate|active_enemies=1)
 actions.voidscarred_meta+=/eradicate,if=cooldown.void_ray.remains<gcd.max&!buff.soulburst.up
 actions.voidscarred_meta+=/void_ray,if=talent.eradicate&!buff.eradicate.up&active_enemies>1
-actions.voidscarred_meta+=/reapers_toll,if=active_enemies>1&buff.hungering_slash.remains<gcd.max*2
+actions.voidscarred_meta+=/reapers_toll,if=active_enemies>1&buff.reapers_toll.remains<gcd.max*2
 actions.voidscarred_meta+=/predators_wake,if=buff.collapsing_star.up
 actions.voidscarred_meta+=/reapers_toll,if=talent.voidrush&buff.collapsing_star.up&cooldown.voidblade.remains<gcd.max
 actions.voidscarred_meta+=/pierce_the_veil,if=talent.voidrush&buff.collapsing_star.up
@@ -274,7 +275,7 @@ actions.voidscarred_meta+=/soul_immolation,if=active_enemies>3&!active_dot.soul_
 actions.voidscarred_meta+=/soul_immolation,if=active_enemies=1&!active_dot.soul_immolation&fury>=void_metamorphosis_base_drain_ps*2&buff.impending_apocalypse.stack>=2
 actions.voidscarred_meta+=/reapers_toll,if=soul_fragments<=8|active_enemies=1&buff.impending_apocalypse.stack>=3
 actions.voidscarred_meta+=/pierce_the_veil,if=active_enemies<4
-actions.voidscarred_meta+=/predators_wake,if=!buff.hungering_slash.up
+actions.voidscarred_meta+=/predators_wake,if=!buff.reapers_toll.up
 actions.voidscarred_meta+=/eradicate,if=active_enemies>3&buff.collapsing_star_stacking.stack+action.reap.souls_consumed>=30
 actions.voidscarred_meta+=/pierce_the_veil
 actions.voidscarred_meta+=/call_action_list,name=reaps,if=action.reap.souls_consumed>=4+4*(active_enemies>1&buff.eradicate.up)&!buff.soulburst.up&(active_enemies>1|buff.impending_apocalypse.stack<3|buff.collapsing_star_stacking.stack+action.reap.souls_consumed>=30|cooldown.void_ray.remains<action.void_ray.execute_time)
@@ -291,6 +292,7 @@ actions.voidscarred_out+=/voidblade,if=active_enemies>1|!talent.the_hunt|!cooldo
 actions.voidscarred_out+=/metamorphosis,if=buff.eradicate.up|!talent.eradicate|active_enemies=1|fight_remains<15
 actions.voidscarred_out+=/void_ray,if=talent.eradicate&active_enemies>1&!buff.eradicate.up
 actions.voidscarred_out+=/call_action_list,name=reaps,if=fury<100&fury+4*action.reap.souls_consumed+10*talent.scythes_embrace>=100&action.reap.souls_consumed>=1&!buff.soulburst.up
+actions.voidscarred_out+=/reapers_toll
 actions.voidscarred_out+=/hungering_slash
 actions.voidscarred_out+=/soul_immolation,if=active_enemies>1&active_dot.soul_immolation=0
 actions.voidscarred_out+=/call_action_list,name=reaps,if=action.reap.souls_consumed>=4+4*(active_enemies>1&buff.eradicate.up)&!buff.soulburst.up
