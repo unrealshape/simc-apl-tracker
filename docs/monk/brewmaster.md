@@ -1,6 +1,6 @@
 # Monk – Brewmaster
 
-Auto-generated from SimulationCraft APL | Last updated: 2026-12-31 10:29 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2027-01-01 10:52 UTC
 
 Source: `apl/default/monk/brewmaster.simc`
 
