@@ -1,6 +1,6 @@
 # Paladin – Retribution
 
-Auto-generated from SimulationCraft APL | Last updated: 2027-01-01 10:52 UTC
+Auto-generated from SimulationCraft APL | Last updated: 2027-01-02 10:07 UTC
 
 Source: `apl/default/paladin/retribution.simc`
 
